@@ -1,54 +1,63 @@
-# Vineet Singh Butola, portfolio website
+# Vineet Singh Butola — Portfolio Website
 
-A responsive, single-page portfolio built with plain HTML, CSS and JavaScript and hosted on GitHub Pages.
+A responsive, single-page developer portfolio built with semantic HTML, modern CSS, and vanilla JavaScript. Designed to present verified academic details, technical skills, and software development projects for internship and entry-level roles. Hosted on GitHub Pages with zero build step and zero external runtime dependencies.
 
-**Live website:** https://vineetsinghbutola.github.io/portfolio/
-
+**Live website:** https://vineetsinghbutola.github.io/portfolio/  
 **Repository:** https://github.com/vineetsinghbutola/portfolio
 
-## Sections and features
+## Highlights & Features
 
-- Hero with contour-line artwork of the Doon Valley and Dehradun marked as a survey spot height
-- About, Skills, Projects, Education and Contact sections
-- Light and dark theme, saved per browser
-- Mobile menu, highlighted navigation link for the section in view
-- Copy-email button
-- Keyboard focus styles, skip link and reduced-motion support
-- Self-hosted fonts, no build step and no external dependencies
+- **Dehradun Topographic Hero:** Doon Valley contour-line artwork with Dehradun marked as a survey spot height, paired with a crisp introduction, role focus, quick profile strip, and smooth load animation.
+- **Resume-Aligned Sections:**
+  - **About:** MCA student introduction (2025–2027), quick facts, and verified soft skills.
+  - **Technical Skills:** Organized categories matching the resume (`Java`, `C`, `HTML5`, `CSS3`, `JavaScript`, `REST APIs`, `MySQL`, `SQLite`, `JDBC`, `OOP`, `DSA`, `VS Code`, `IntelliJ IDEA`), plus a clearly labeled section for project-exposed technologies (`Python`, `Flask`, `SVM`, `Google Maps API`, `Weather API`).
+  - **Featured Projects:** Filterable showcase for *EcoRoute*, *Smart Travel Planner*, and *Voice Stress Detection System*, with custom preview illustrations and accessible `<dialog>` case-study modals detailing problem scope, features, tech stack, and individual contributions.
+  - **Education Timeline:** Complete verified academic history (MCA, BCA with CGPA 7.63, Class XII, Class X).
+  - **Contact:** Clickable and copyable email/phone details, GitHub and LinkedIn links, and a client-side contact form that prepares a pre-filled `mailto:` draft.
+- **Working Resume Download:** Direct PDF download (`assets/Vineet_Singh_Butola_Resume.pdf`) from the header, hero, mobile menu, contact section, and footer.
+- **Accessibility & UX:** Light and dark theme switcher (persisted in `localStorage`), scroll-spy navigation, keyboard focus styles, skip link, mobile navigation drawer, and `prefers-reduced-motion` support.
+- **Self-Hosted Fonts:** Bundled `Bricolage Grotesque` and `Source Serif 4` variable fonts (`woff2`) licensed under the SIL Open Font License.
 
-## Project structure
+## Project Structure
 
+```text
+portfolio/
+├── index.html                           # Semantic single-page structure & inline contour SVG
+├── css/
+│   └── style.css                        # Design tokens, responsive layout, light/dark themes
+├── js/
+│   ├── projects.js                      # Verified project case-study data
+│   └── main.js                          # Theme toggle, nav spy, filters, modal, copy & form logic
+├── assets/
+│   ├── favicon.svg
+│   ├── Vineet_Singh_Butola_Resume.pdf   # Downloadable resume PDF
+│   ├── fonts/                           # Self-hosted woff2 fonts
+│   └── projects/                        # Optimized project preview illustrations
+├── README.md
+└── .gitignore
 ```
-vineet-portfolio/
-  index.html          page content
-  css/style.css       design tokens, layout, themes
-  js/main.js          theme toggle, menu, section highlight, copy email
-  assets/
-    favicon.svg
-    fonts/            Bricolage Grotesque and Source Serif 4 (woff2)
-  README.md
-  .gitignore
-```
 
-## Run it locally
+## Run Locally
 
-Open `index.html` in a browser, or start a local server from the project folder:
+Start a lightweight local HTTP server from the repository root:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+Then open http://localhost:8000 in your browser.
 
-## Make it yours
+*(Note: Running via a local server ensures proper font loading and PDF download behavior compared to opening `index.html` over `file://`.)*
 
-Search `index.html` for the comments that start with `EDIT:`. They mark the text that needs your own details: the about paragraphs, skills, projects, email address and LinkedIn link.
+## Deploy to GitHub Pages
 
-## Deploy
+1. Commit and push changes to the `main` branch of your GitHub repository.
+2. Open **Settings → Pages** in the repository on GitHub.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select branch **`main`** and folder **`/ (root)`**, then click **Save**.
+4. Wait a minute or two for GitHub Pages to publish. The live site will update at `https://vineetsinghbutola.github.io/portfolio/`.
 
-1. Push the project to a public GitHub repository.
-2. Open **Settings > Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose branch **main** and folder **/ (root)**, then save.
-4. After a few minutes the site is live at `https://vineetsinghbutola.github.io/portfolio/`.
+## Updating Content
 
-Fonts are licensed under the SIL Open Font License.
+- **Projects & Case Studies:** Update card markup in `index.html` and corresponding modal entries in `js/projects.js`.
+- **Resume PDF:** Replace `assets/Vineet_Singh_Butola_Resume.pdf` (keep the same filename, or update the `href`/`download` attributes in `index.html`).
+- **Fonts:** SIL Open Font License (Bricolage Grotesque and Source Serif 4).
